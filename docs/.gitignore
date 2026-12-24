@@ -1,0 +1,3 @@
+# Keep private drawings and other local documents out of Git.
+*
+!.gitignore
