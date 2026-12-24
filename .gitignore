@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+
+# Private source drawings and local browser captures
+*.pdf
+*.jpg
+*.jpeg
+/*.png
