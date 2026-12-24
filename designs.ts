@@ -1,6 +1,6 @@
 import { furniture, size, obstacles, type Item } from './home.ts'
 
-export type Version = 1 | 2
+export type Version = 1 | 2 | 3
 
 // Positions are the NW corner of the footprint. A turn never changes local dimensions.
 function openEntry() {
@@ -65,7 +65,10 @@ function openEntry() {
 }
 
 const second = openEntry()
+const original = { furniture, blocks: obstacles(furniture) }
 export const designs = {
-  1: { furniture, blocks: obstacles(furniture) },
+  1: original,
   2: { furniture: second, blocks: obstacles(second) },
+  // Version 3 is a reading layout. Furniture stays on the original plan.
+  3: original,
 }

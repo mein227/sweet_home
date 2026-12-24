@@ -930,3 +930,388 @@ input {
     bottom: 75px;
   }
 }
+
+/* Version 3 reads the same house as a project page: white field, tracked type, stills. */
+body:has(.app.edition) {
+  background: #fff;
+}
+.app.edition {
+  --accent: #222;
+  --line: #e6e6e6;
+  --bar: 80px;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  background: #fff;
+  color: #222;
+}
+.app.edition header {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: #fff;
+  border-bottom: 1px solid #ececec;
+}
+.app.edition .brand {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  font-size: 16px;
+  color: #222;
+}
+.app.edition .brand svg {
+  width: 28px;
+  color: #222;
+}
+.app.edition nav {
+  position: static;
+  transform: none;
+  margin-left: auto;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  gap: 2px;
+}
+.app.edition nav button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #444;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+.app.edition nav button[aria-pressed='true'] {
+  color: #111;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 #111;
+}
+.app.edition nav svg {
+  display: none;
+}
+.app.edition nav button:hover,
+.app.edition .actions .icon:hover,
+.app.edition .data:hover {
+  background: transparent;
+  color: #111;
+}
+.app.edition .edition-intro {
+  padding: 42px 20px 28px;
+  text-align: center;
+}
+.app.edition .crumb {
+  margin: 0 0 26px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #222;
+}
+.app.edition .edition-title {
+  margin: 0;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.4;
+  letter-spacing: 0.25em;
+  text-indent: 0.25em;
+  color: #222;
+}
+.app.edition .edition-intro .versions {
+  display: inline-flex;
+  margin-top: 26px;
+  border: 1px solid #222;
+  border-radius: 0;
+  background: #fff;
+}
+.app.edition .edition-intro .versions button {
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 0;
+  background: #fff;
+  color: #222;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.app.edition .edition-intro .versions button + button {
+  border-left: 1px solid #222;
+}
+.app.edition .edition-intro .versions button[aria-pressed='true'] {
+  background: #222;
+  color: #fff;
+}
+.app.edition .edition-intro .versions button:hover {
+  background: #f3f3f3;
+  color: #111;
+}
+.app.edition .edition-intro .versions button[aria-pressed='true']:hover {
+  background: #111;
+  color: #fff;
+}
+.app.edition main {
+  flex: none;
+  width: min(1180px, calc(100% - 64px));
+  height: min(62vh, 680px);
+  min-height: 460px;
+  margin: 0 auto;
+  scroll-margin-top: 88px;
+}
+.app.edition:not(.light1):not(.light2):not(.light3):not(.plan) main {
+  background: #f4f4f2;
+}
+.app.edition.plan main {
+  background:
+    radial-gradient(#d6d6d3 0.75px, transparent 1px) center/18px 18px,
+    #f7f7f5;
+}
+.app.edition.walk main {
+  width: 100%;
+  height: calc(100dvh - var(--bar));
+  min-height: 420px;
+  margin: 0;
+}
+.app.edition .heading {
+  top: 18px;
+  left: 18px;
+  color: #222;
+  text-shadow: none;
+}
+.app.edition.walk .heading,
+.app.edition.light3 .heading,
+.app.edition.walk .viewname,
+.app.edition.light3 .viewname {
+  color: #fff;
+  text-shadow: 0 1px 5px #21160c88;
+}
+.viewname {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+.app.edition .floating,
+.app.edition .marker,
+.app.edition .icon,
+.app.edition .trigger,
+.app.edition .rail,
+.app.edition .rail:not(.locations) button,
+.app.edition .enter,
+.app.edition .compass,
+.app.edition aside,
+.app.edition .spec,
+.app.edition .primary {
+  border-radius: 0;
+}
+.app.edition .floating {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e4e4e4;
+  box-shadow: none;
+}
+.app.edition .marker {
+  background: #fff;
+  color: #222;
+  border: 1px solid #ddd;
+  box-shadow: none;
+}
+.app.edition .marker:before {
+  background: #222;
+}
+.app.edition .marker:hover {
+  background: #222;
+  color: #fff;
+}
+.app.edition .trigger svg:first-child,
+.app.edition .popup svg:first-child {
+  color: #222;
+}
+.app.edition .enter,
+.app.edition .primary,
+.app.edition .locations button[aria-pressed='true'] {
+  background: #222;
+  color: #fff;
+  box-shadow: none;
+}
+.app.edition .enter:hover,
+.app.edition .primary:hover,
+.app.edition .locations button[aria-pressed='true']:hover {
+  background: #111;
+  color: #fff;
+}
+.app.edition .edition-body {
+  width: min(1180px, calc(100% - 64px));
+  margin: 64px auto 88px;
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  column-gap: 64px;
+  align-items: start;
+  color: #161616;
+}
+.app.edition .edition-facts {
+  position: sticky;
+  top: 108px;
+}
+.app.edition .edition-facts dl {
+  margin: 0;
+}
+.app.edition .edition-facts div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.35em;
+  font-size: 16px;
+  line-height: 2.13;
+  letter-spacing: 0.12em;
+}
+.app.edition .edition-facts dt,
+.app.edition .edition-facts dd {
+  margin: 0;
+}
+.app.edition .edition-facts dt::after {
+  content: '｜';
+}
+.app.edition .fine {
+  margin: 16px 0 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+}
+.app.edition .edition-cta,
+.app.edition .edition-back {
+  border: 1px solid #222;
+  border-radius: 0;
+  background: #fff;
+  color: #222;
+  letter-spacing: 0.2em;
+}
+.app.edition .edition-cta {
+  width: 100%;
+  height: 52px;
+  margin-top: 28px;
+  font-size: 15px;
+}
+.app.edition .edition-back {
+  height: 48px;
+  margin-top: 36px;
+  padding: 0 28px;
+  font-size: 14px;
+}
+.app.edition .edition-cta:hover,
+.app.edition .edition-back:hover {
+  background: #222;
+  color: #fff;
+}
+.app.edition .edition-story p {
+  margin: 0 0 28px;
+  color: #111;
+  font-size: 16px;
+  line-height: 2.13;
+  letter-spacing: 0.12em;
+}
+.app.edition .edition-story .lead {
+  font-weight: 600;
+}
+.app.edition .edition-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 8px;
+}
+.app.edition .edition-gallery button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.app.edition .edition-gallery button:hover {
+  background: transparent;
+  color: inherit;
+}
+.app.edition .edition-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #eee;
+}
+.app.edition .edition-gallery button[aria-pressed='true'] img {
+  outline: 1px solid #222;
+  outline-offset: 5px;
+}
+.app.edition .edition-gallery span {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: #222;
+  text-align: left;
+}
+.app.edition .edition-gallery button:hover span {
+  text-decoration: underline;
+}
+@media (max-width: 860px) {
+  .app.edition nav button {
+    padding: 0 8px;
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-width: 800px) {
+  .app.edition .edition-body {
+    grid-template-columns: 1fr;
+    width: calc(100% - 32px);
+    row-gap: 32px;
+    margin-top: 36px;
+  }
+  .app.edition .edition-facts {
+    position: static;
+  }
+  .app.edition .edition-facts div,
+  .app.edition .edition-story p {
+    letter-spacing: 0.04em;
+    line-height: 1.85;
+  }
+  .app.edition .edition-title {
+    font-size: 26px;
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+  }
+}
+@media (max-width: 720px) {
+  .app.edition {
+    --bar: 107px;
+  }
+  .app.edition .edition-intro {
+    padding: 22px 16px 16px;
+  }
+  .app.edition .crumb {
+    margin-bottom: 14px;
+  }
+  .app.edition nav {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 52px;
+    width: auto;
+    margin-left: 0;
+  }
+  .app.edition main {
+    width: calc(100% - 16px);
+    height: calc(100dvh - 292px);
+    min-height: 420px;
+  }
+  .app.edition .compass {
+    position: static;
+    top: auto;
+    right: auto;
+  }
+  .app.edition.walk main {
+    width: 100%;
+    height: calc(100dvh - var(--bar));
+    min-height: 0;
+  }
+  .app.edition .edition-intro .versions button {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

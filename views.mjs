@@ -33,6 +33,29 @@ try {
     }
     mkdirSync(directory, { recursive: true })
     cards.forEach((data, i) => writeFileSync(`${directory}/view${i}.webp`, data))
+  } else if (process.argv.includes('plates')) {
+    mkdirSync('public/v3', { recursive: true })
+    await p.setViewportSize({ width: 1440, height: 960 })
+    await p.waitForFunction(() => window.tour?.state().version === 1)
+    for (const [i, j] of [null, 1, 3, 7, 5, 8].entries()) {
+      const data = await p.evaluate((j) => {
+        const t = window.tour
+        t.setMode(j === null ? 'orbit' : 'walk')
+        if (j !== null) t.jump(j)
+        else t.focus(-1)
+        t.draw()
+        const src = document.querySelector('canvas')
+        const c = document.createElement('canvas')
+        c.width = src.width
+        c.height = src.height
+        const ctx = c.getContext('2d')
+        ctx.fillStyle = '#f4f4f2'
+        ctx.fillRect(0, 0, c.width, c.height)
+        ctx.drawImage(src, 0, 0)
+        return c.toDataURL('image/webp', 0.86).split(',')[1]
+      }, j)
+      writeFileSync(`public/v3/view${i}.webp`, Buffer.from(data, 'base64'))
+    }
   } else {
     for (const [a, pitch] of [
       [63, 44],

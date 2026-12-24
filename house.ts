@@ -246,10 +246,11 @@ export function house(scene: T.Scene) {
         g.scale.y = walk ? 1 : (open ? level : 2600) / ceiling
       }
       const westVisible = walk || !open || camera.x >= 0
-      originalArt.visible = version === 1 && westVisible
+      const classic = version !== 2
+      originalArt.visible = classic && westVisible
       slats.visible = version === 2 && westVisible
       secondArt.visible = version === 2 && (walk || !open || camera.x < 0)
-      bedroomArt.visible = walk && version === 1
+      bedroomArt.visible = walk && classic
       secondBedroomArt.visible = walk && version === 2
       diningLights.visible = westVisible
       for (const plane of cuts) plane.constant = walk || !open ? ceiling : 1010
