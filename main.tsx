@@ -90,7 +90,7 @@ function Logo() {
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
         <path d="M3 35V16L17 4l14 12v19H3ZM12 35V19L25 8l12 11v16H12ZM18 35V23h7v12" />
       </svg>
-      Nordic Home
+      <span className="wordmark">Nordic Home</span>
     </div>
   )
 }
@@ -243,7 +243,7 @@ function App() {
               onClick={() => change(m)}
             >
               <I />
-              {name}
+              <span className="mode-label">{name}</span>
             </button>
           ))}
         </nav>
@@ -319,7 +319,7 @@ function App() {
           <div className="light">
             <button className="trigger floating" onClick={() => setMenu(!menu)} aria-expanded={menu}>
               <Light />
-              {lights[light][0]}
+              <span>{lights[light][0]}</span>
               <ChevronDown />
             </button>
             {menu && (
@@ -353,10 +353,11 @@ function App() {
                 if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
                 const b = e.currentTarget.getBoundingClientRect(),
                   x = e.clientX - b.left - b.width / 2,
-                  z = e.clientY - b.top - b.height / 2
-                Object.assign(engine.current!.stick, { x: x / 37, y: z / 37 })
-                e.currentTarget.style.setProperty('--x', `${Math.max(-30, Math.min(30, x))}px`)
-                e.currentTarget.style.setProperty('--y', `${Math.max(-30, Math.min(30, z))}px`)
+                  z = e.clientY - b.top - b.height / 2,
+                  limit = b.width * 0.29
+                Object.assign(engine.current!.stick, { x: x / (b.width * 0.356), y: z / (b.width * 0.356) })
+                e.currentTarget.style.setProperty('--x', `${Math.max(-limit, Math.min(limit, x))}px`)
+                e.currentTarget.style.setProperty('--y', `${Math.max(-limit, Math.min(limit, z))}px`)
               }}
               onLostPointerCapture={(e) => {
                 Object.assign(engine.current!.stick, { x: 0, y: 0 })
@@ -490,6 +491,9 @@ function App() {
             </button>
           )}
         </div>
+        {panel && (
+          <button type="button" className="scrim" aria-label="關閉面板" onClick={() => setPanel(null)} />
+        )}
         {panel && (
           <aside className="floating">
             <div className="panelhead">

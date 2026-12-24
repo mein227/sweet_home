@@ -289,12 +289,24 @@ export function viewer(canvas: HTMLCanvasElement, select: (f: Item | null) => vo
           `translate(${eye.position.x} ${eye.position.z}) rotate(${(-eye.rotation.y * 180) / Math.PI})`,
         )
     } else {
+      const box = canvas.getBoundingClientRect()
+      const parent = canvas.parentElement!.getBoundingClientRect()
       rooms.forEach(({ center: [x, z] }, i) => {
         const label = document.getElementById(`room${i}`)
         if (!label) return
         const pos = new T.Vector3(x, 820, z).project(bird)
-        label.style.left = `${(pos.x + 1) * 50}%`
-        label.style.top = `${(1 - pos.y) * 50}%`
+        label.style.left = `${box.left - parent.left + ((pos.x + 1) / 2) * box.width}px`
+        label.style.top = `${box.top - parent.top + ((1 - pos.y) / 2) * box.height}px`
+        label.style.visibility = 'visible'
+        const labelBox = label.getBoundingClientRect()
+        const blocked = [...document.querySelectorAll('.versions, .bottom, .tools, .trigger')].some((el) => {
+          const r = el.getBoundingClientRect()
+          if (r.width < 2 || getComputedStyle(el).visibility === 'hidden') return false
+          const overlapX = Math.min(labelBox.right, r.right) - Math.max(labelBox.left, r.left)
+          const overlapY = Math.min(labelBox.bottom, r.bottom) - Math.max(labelBox.top, r.top)
+          return overlapX > 4 && overlapY > 4
+        })
+        label.style.visibility = blocked ? 'hidden' : 'visible'
       })
     }
     dirty = false
