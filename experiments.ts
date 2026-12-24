@@ -25,6 +25,8 @@ for (const alternative of [false, true]) {
 }
 const v2 = designs[2].furniture
 assert.deepEqual(designs[1].furniture, layout(), 'Version 1 must not be modified')
+assert.equal(designs[3].furniture, designs[1].furniture, 'Version 3 keeps the original furniture')
+assert.equal(designs[3].blocks, designs[1].blocks)
 for (const f of designs[1].furniture) {
   if (/^[AB] 房/.test(f.name) && ['tv', 'console'].includes(f.kind)) continue
   if (f.name === 'A 房滑門衣櫃') continue

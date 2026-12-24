@@ -1,6 +1,6 @@
 # Nordic Home
 
-[線上看房 · Version 1](https://mein227.github.io/sweet_home/?version=1) ｜ [Version 2](https://mein227.github.io/sweet_home/?version=2)
+[線上看房 · Version 1](https://mein227.github.io/sweet_home/?version=1) ｜ [Version 2](https://mein227.github.io/sweet_home/?version=2) ｜ [Version 3](https://mein227.github.io/sweet_home/?version=3)
 
 住宅看房原型，繁體中文、React / TypeScript / Three.js / SVG。單位為 mm，3D 的 1 座標單位即 1 mm。2D 畫面可縮放，不代表螢幕上的 1 mm 實際顯示為 1 mm。
 
@@ -14,7 +14,7 @@
 
 ## 怎麼看
 
-- 左上角可切換 [Version 1 原配置](http://localhost:5173/?version=1) 與 [Version 2 餐廳通道優先](http://localhost:5173/?version=2)，預設為原版。網址會跟著更新。兩版共用建築、操作、燈位與商品資料；平面圖與鳥瞰保持原來的縮放，坐臥視角則跟著家具換位。`designs.ts` 由原配置複製並重新擺放，Version 2 的 A、B 房用書桌和書椅取代電視及層板，A 房改用床尾單門衣櫃。用 `node views.mjs cards --v2` 重建新版縮圖、`node delivery.ts --v2` 檢查新版琴位。
+- 左上角可切換 [Version 1 原配置](http://localhost:5173/?version=1)、[Version 2 餐廳通道優先](http://localhost:5173/?version=2) 與 [Version 3 作品閱讀](http://localhost:5173/?version=3)，預設為原版。網址會跟著更新。三版共用建築、操作、燈位與商品資料；平面圖與鳥瞰保持原來的縮放，坐臥視角則跟著家具換位。Version 3 沿用 Version 1 的家具，只改成直式閱讀：寬字距標題、即時模型作主視覺，左側是這戶的規格，右側是說明與房間截圖。`designs.ts` 的 Version 2 由原配置複製並重新擺放，A、B 房用書桌和書椅取代電視及層板，A 房改用床尾單門衣櫃。用 `node views.mjs cards --v2` 重建新版縮圖、`node views.mjs plates` 重建 Version 3 的大圖、`node delivery.ts --v2` 檢查新版琴位。
 - 預設為立體鳥瞰。拖曳旋轉，雙指或右鍵平移，滾輪或雙指縮放。指南針朝北，右側切換剖牆、空間標籤及品質。底列可左右捲動。點選家具看尺寸與商品。
 - 平面圖：尺規切換尺寸；路徑按鈕切換走道、家具操作帶與 LED。圖上數值單位 mm。捲輪放大後拖曳查看細節。
 - 沉浸看房：點場景鎖定滑鼠（Esc 釋放），也可拖曳環視；WASD、Shift、方向鍵。手機左下搖桿移動，其餘範圍拖曳看四周。切到座位後第一次行走會移到座位旁的站立點。右側設定可調站姿 135–185 cm，重設回該視點，入口鍵回玄關。

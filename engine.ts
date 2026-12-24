@@ -31,7 +31,7 @@ const secondSpots: typeof spots = [
   { ...spots[8], x: 5400, z: 9760, look: [7040, 9540], pitch: -0.49 },
   spots[9],
 ]
-export const viewpoints = { 1: spots, 2: secondSpots }
+export const viewpoints = { 1: spots, 2: secondSpots, 3: spots }
 export function move(x: number, z: number, dx: number, dz: number, version: Version = 1) {
   const blocks = designs[version].blocks
   const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 50))
