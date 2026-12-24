@@ -46,12 +46,26 @@ for (const room of ['A', 'B']) {
   assert.ok(!overlap(front(desk), chair), '先拉開書椅再開抽屜')
   assert.ok(!overlap(front(inRoom.find((f) => f.kind === 'wardrobe')!), chair))
 }
+for (const [bed, wardrobe, desk] of [
+  ['雙人床架', '主臥滑門衣櫃', '主臥室書桌'],
+  ['A 房單人床架', 'A 房單門衣櫃', 'A 房書桌'],
+  ['B 房單人床架', 'B 房深型衣櫃', 'B 房書桌'],
+]) {
+  for (const name of [bed, wardrobe, desk]) assert.ok(v2.some((f) => f.name === name), name)
+}
+const masterDesk = studying.find((f) => f.name === '主臥室書桌')!
+const masterChair = studying.find((f) => f.name === '主臥室書椅')!
+assert.deepEqual(size(masterDesk), [1050, 500, 750])
+assert.deepEqual(size(masterChair), [420, 490, 900])
+assert.ok(!overlap(front(masterDesk), masterChair))
 assert.deepEqual(check(studying).hits, [])
 assert.deepEqual(check(studying).doorHits, [])
 assert.deepEqual(check(studying).usage, check(v2).usage)
 for (const route of routes(studying, 2)) {
   if (route.name.includes('房門 → 床側')) assert.ok(route.width >= route.target)
-  if (route.name === 'A 床側 → 窗邊') assert.equal(route.width, 255)
+}
+for (const route of routes(v2, 2)) {
+  if (route.name === 'A 床側 → 窗邊') assert.ok(route.width >= 410)
 }
 for (const items of [v2, diningUse(v2)]) {
   const { hits, doorHits } = check(items)
@@ -64,13 +78,16 @@ for (const items of [v2, diningUse(v2)]) {
   )
   for (const r of flow) assert.ok(r.width >= r.target, `${r.name} ${r.width} < ${r.target}`)
 }
-assert.deepEqual(check(v2).usage, ['主臥滑門衣櫃：可用 625 / 需 900 mm'])
+assert.deepEqual(check(v2).usage, [
+  '主臥滑門衣櫃：可用 620 / 需 900 mm',
+  'A 房單門衣櫃：可用 850 / 需 900 mm',
+])
 for (const version of [1, 2] as const) {
   const set = designs[version].furniture
   const widths = [set, diningUse(set)].map(
     (items) => path(items, [620, 1725], [3250, 7050], rect(0, 1100, 5500, 6300)).width,
   )
-  assert.deepEqual(widths, version === 1 ? [925, 585] : [900, 900])
+  assert.deepEqual(widths, version === 1 ? [925, 585] : [1076, 1076])
 }
 const targets: Record<string, Point> = {
   客衛: [2500, 850],
@@ -86,10 +103,12 @@ const targets: Record<string, Point> = {
 }
 const targets2: Record<string, Point> = {
   ...targets,
-  客廳: [3320, 6380],
-  臥室A: [5880, 6540],
-  臥室B: [5400, 9760],
-  鋼琴: [3690, 9315],
+  客廳: [3000, 7400],
+  餐廳: [2500, 4500],
+  臥室A: [5800, 6400],
+  臥室B: [5400, 9800],
+  鋼琴: [3800, 9900],
+  主臥: [6200, 3300],
 }
 for (const version of [1, 2] as const) {
   const { furniture, blocks } = designs[version]

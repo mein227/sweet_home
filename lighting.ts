@@ -68,9 +68,9 @@ export const lightingSummary: string[] = [
 ]
 export const secondLightingSummary = [
   lightingSummary[0],
-  '平均照度：客廳 215 lx、餐桌 242 lx',
-  '餐桌最低 194 lx，桌緣略低於 200 lx 目標',
-  '琴譜平均 416 lx，最低 350 lx',
+  '平均照度：客廳 214 lx、餐桌 250 lx',
+  '餐桌最低 217 lx，高於 200 lx 目標',
+  '琴譜平均 404 lx，最低 337 lx',
   '沿用原燈位，斜射燈重新對準譜面',
   lightingSummary[4],
   lightingSummary[5],

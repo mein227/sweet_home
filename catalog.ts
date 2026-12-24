@@ -161,7 +161,7 @@ export const catalog: Record<string, { name: string; size: string; url: string; 
       name: 'IKEA PAX/ÅHEIM 單門衣櫃',
       size: '500 × 600 × 2012 mm',
       url: `${ikea}/wardrobes/system-wardrobes/pax-aheim-spr-99610040`,
-      note: 'Version 2 臥室 A 床尾使用，須固定至牆面。',
+      note: 'Version 2 臥室 A 西北角使用，須固定至牆面。',
     },
     {
       name: 'IKEA BRIMNES 雙門衣櫃',
