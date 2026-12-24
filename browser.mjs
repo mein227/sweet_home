@@ -148,6 +148,21 @@ try {
   await click('離開全螢幕')
   await click('立體鳥瞰')
   console.log('desktop OK')
+  await click('Version 3')
+  assert.equal((await state()).version, 3)
+  assert.equal((await state()).mode, 'orbit')
+  assert.equal(await p.locator('h1.edition-title').innerText(), '北歐之家')
+  await p.locator('.edition-gallery button').nth(1).click()
+  assert.equal((await state()).selected, 0)
+  await click('平面圖')
+  assert.equal((await state()).mode, 'plan')
+  await p.locator('.edition-cta').click()
+  assert.equal((await state()).mode, 'walk')
+  await click('Version 1')
+  assert.equal((await state()).version, 1)
+  assert.equal(await p.locator('.edition-title').count(), 0)
+  await click('立體鳥瞰')
+  console.log('version 3 OK')
   if (!process.argv.includes('--quick')) {
     await p.setViewportSize({ width: 960, height: 640 })
     for (const quality of [0, 1, 2]) {
@@ -192,6 +207,20 @@ try {
   await m.waitForFunction(() => window.tour.state().x > 550)
   await send('touchEnd', null)
   console.log('mobile joystick OK')
+  await m.goto('http://localhost:5173/?version=3', { waitUntil: 'networkidle' })
+  await m.getByRole('button', { name: '走進空間', exact: true }).tap()
+  await m.waitForFunction(() => window.tour.state().mode === 'walk' && window.tour.state().version === 3)
+  const editionStick = await m.locator('.stick').boundingBox()
+  assert.ok(
+    editionStick &&
+      editionStick.width > 40 &&
+      editionStick.y > 400 &&
+      editionStick.y + editionStick.height < 844,
+  )
+  await m.getByRole('button', { name: 'Version 1', exact: true }).tap()
+  assert.equal(await m.evaluate(() => window.tour.state().version), 1)
+  assert.equal(await m.locator('.edition-title').count(), 0)
+  console.log('mobile version 3 OK')
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

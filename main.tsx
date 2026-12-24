@@ -40,6 +40,7 @@ import { check, routes } from './checks'
 import { lightingSummary, secondLightingSummary } from './lighting'
 import { catalog } from './catalog'
 import { Plan, Mini } from './plan'
+import { EditionIntro, EditionStory } from './edition'
 import '@fontsource-variable/dm-sans'
 import '@fontsource/noto-sans-tc/400.css'
 import '@fontsource/noto-sans-tc/500.css'
@@ -138,9 +139,12 @@ function App() {
     [error, setError] = useState(false)
   const [scale, setScale] = useState(1),
     [reset, setReset] = useState(0)
-  const [version, setVersion] = useState<Version>(() =>
-    new URLSearchParams(location.search).get('version') === '2' ? 2 : 1,
-  )
+  const [version, setVersion] = useState<Version>(() => {
+    const query = new URLSearchParams(location.search).get('version')
+    if (query === '2') return 2
+    if (query === '3') return 3
+    return 1
+  })
   const { furniture } = designs[version]
   const { flow, checks } = report(version)
   function switchVersion(next: Version) {
@@ -189,6 +193,8 @@ function App() {
   }, [])
   useEffect(() => {
     engine.current?.setVersion(version)
+    const frame = requestAnimationFrame(() => engine.current?.resize())
+    return () => cancelAnimationFrame(frame)
   }, [version])
   useEffect(() => {
     engine.current?.setMode(mode)
@@ -212,6 +218,15 @@ function App() {
     setPanel(null)
     if (m === 'walk') go(index === -1 ? 0 : ([1, 3, 7, 5, 8][index] ?? 0))
   }
+  function showRoom(i: number) {
+    if (mode === 'walk') go(i < 0 ? 0 : ([1, 3, 7, 5, 8][i] ?? 0))
+    else choose(i)
+    document.getElementById('stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  function enterHome() {
+    change('walk')
+    document.getElementById('stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
   function zoom(k: number) {
     if (plan) setScale((v) => Math.max(0.6, Math.min(6, v * k)))
     else engine.current?.zoom(k)
@@ -231,7 +246,7 @@ function App() {
   }
   const title = walk ? spots[spot].name : index === -1 ? '全室總覽' : rooms[index].name
   return (
-    <div className={`app ${mode} light${light} ${full ? 'full' : ''}`}>
+    <div className={`app ${mode} light${light} ${full ? 'full' : ''} ${version === 3 ? 'edition' : ''}`}>
       <header>
         <Logo />
         <nav>
@@ -261,7 +276,9 @@ function App() {
           </IconButton>
         </div>
       </header>
+      {version === 3 && <EditionIntro version={version} onVersion={switchVersion} />}
       <main
+        id="stage"
         onPointerDown={(e) => {
           if (!(e.target as HTMLElement).closest('.light')) setMenu(false)
         }}
@@ -286,34 +303,40 @@ function App() {
             </button>
           ))}
         <section className="heading">
-          <div className="overline">
-            <b />
-            {walk ? 'WALKTHROUGH' : plan ? 'FLOOR PLAN' : 'DOLLHOUSE'}
-          </div>
-          <h1>{title}</h1>
-          <div className="meta">
-            {walk ? (
-              <>
-                <Eye />
-                {spots[spot].height ? '坐臥視角' : `視線 ${height} cm`}
-              </>
-            ) : index < 0 ? (
-              <>
-                3 房 2 廳 2 衛 <em /> 1 : 1 比例
-              </>
-            ) : (
-              <>
-                約 {area(index).toFixed(1)} m² <em /> {(area(index) / 3.3058).toFixed(1)} 坪
-              </>
-            )}
-          </div>
-          <div className="versions floating" role="group" aria-label="家具配置版本">
-            {([1, 2] as const).map((v) => (
-              <button key={v} onClick={() => switchVersion(v)} aria-pressed={version === v}>
-                Version {v}
-              </button>
-            ))}
-          </div>
+          {version !== 3 && (
+            <div className="overline">
+              <b />
+              {walk ? 'WALKTHROUGH' : plan ? 'FLOOR PLAN' : 'DOLLHOUSE'}
+            </div>
+          )}
+          {version === 3 ? <p className="viewname">{title}</p> : <h1>{title}</h1>}
+          {version !== 3 && (
+            <div className="meta">
+              {walk ? (
+                <>
+                  <Eye />
+                  {spots[spot].height ? '坐臥視角' : `視線 ${height} cm`}
+                </>
+              ) : index < 0 ? (
+                <>
+                  3 房 2 廳 2 衛 <em /> 1 : 1 比例
+                </>
+              ) : (
+                <>
+                  約 {area(index).toFixed(1)} m² <em /> {(area(index) / 3.3058).toFixed(1)} 坪
+                </>
+              )}
+            </div>
+          )}
+          {version !== 3 && (
+            <div className="versions floating" role="group" aria-label="導覽版本">
+              {([1, 2, 3] as const).map((v) => (
+                <button key={v} onClick={() => switchVersion(v)} aria-pressed={version === v}>
+                  Version {v}
+                </button>
+              ))}
+            </div>
+          )}
         </section>
         {!plan && (
           <div className="light">
@@ -547,7 +570,7 @@ function App() {
                         {t}
                       </p>
                     ))}
-                    {version === 1 ? (
+                    {version !== 2 ? (
                       <>
                         <p className="warn">
                           四張餐椅拉出 350 mm 後，玄關至客廳只剩約 585 mm。需要通行時先收椅。
@@ -614,7 +637,7 @@ function App() {
                 {tab === 2 && (
                   <>
                     <h3>LED 排燈 · 夜間估算</h3>
-                    {(version === 1 ? lightingSummary : secondLightingSummary).map((t) => (
+                    {(version === 2 ? secondLightingSummary : lightingSummary).map((t) => (
                       <p key={t}>{t}</p>
                     ))}
                     <p>
@@ -717,8 +740,8 @@ function App() {
               <>
                 <h3>家具配置版本</h3>
                 <p>
-                  點選左上角 Version 1 或 Version
-                  2，在相同光線和視角比較兩版。坐姿會跟著家具移動，若站立位置被新家具占用，會回到所選視點。
+                  Version 1 是原配置，Version 2 把餐桌南移、兩間單人房改成書桌。Version 3
+                  沿用原配置，改成直式的作品閱讀頁。坐姿會跟著家具移動；若站立位置被新家具占用，會回到所選視點。
                 </p>
                 <h3>平面圖</h3>
                 <p>拖曳平移，滾輪或雙指縮放。右側尺規與路徑可切換尺寸、淨寬和操作區域。</p>
@@ -735,6 +758,7 @@ function App() {
           </aside>
         )}
       </main>
+      {version === 3 && <EditionStory index={index} onRoom={showRoom} onWalk={enterHome} />}
     </div>
   )
 }
