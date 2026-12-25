@@ -21,14 +21,14 @@ export const spots: Spot[] = [
 ]
 const secondSpots: typeof spots = [
   spots[0],
-  { ...spots[1], x: 3320, z: 6380, look: [4270, 7990] },
-  { ...spots[2], x: 4340, z: 7230, look: [1861, 7230], exit: [3390, 7230] },
-  { ...spots[3], x: 2115, z: 4790, look: [2495, 6130], exit: [3590, 4980] },
-  { ...spots[4], x: 3031, z: 9315, look: [2450, 9315], exit: [3690, 9315] },
-  { ...spots[5], look: [6970, 6420], pitch: -0.55 },
-  { ...spots[6], x: 5250, z: 7450, look: [6930, 6200], pitch: -0.1, exit: [5880, 6540] },
-  { ...spots[7], look: [6830, 1020] },
-  { ...spots[8], x: 5400, z: 9760, look: [7040, 9540], pitch: -0.49 },
+  { ...spots[1], x: 3000, z: 7400, look: [4300, 7350] },
+  { ...spots[2], x: 4340, z: 7350, look: [1900, 7350], exit: [3600, 7350] },
+  { ...spots[3], x: 3695, z: 4530, look: [3695, 5300], exit: [3695, 4000] },
+  { ...spots[4], x: 3056, z: 9525, look: [2500, 9525], exit: [3700, 9525] },
+  { ...spots[5], x: 5960, z: 5800, look: [6800, 6600], pitch: -0.35 },
+  { ...spots[6], x: 5400, z: 7460, look: [7200, 7460], pitch: -0.08, exit: [5800, 6700] },
+  { ...spots[7], x: 6200, z: 3300, look: [7500, 1400] },
+  { ...spots[8], x: 5400, z: 9700, look: [6400, 8600], pitch: -0.18 },
   spots[9],
 ]
 export const viewpoints = { 1: spots, 2: secondSpots, 3: spots }

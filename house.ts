@@ -149,11 +149,11 @@ export function house(scene: T.Scene) {
   const diningLights = new T.Group()
   scene.add(originalArt, secondArt, diningLights)
   print(originalArt, 1804, 1600, 7280, Math.PI / 2, 1260, 985)
-  print(secondArt, 4775, 1600, 7230, -Math.PI / 2, 1260, 985)
+  print(secondArt, 4775, 1600, 7350, -Math.PI / 2, 1260, 985)
   // Oak battens frame the TV on the west wall.
   for (const side of [-1, 1])
     for (let i = 0; i < 5; i++) {
-      box(slats, oak, 1794, 1115, 7230 + side * (680 + 42 * i), 34, 2220, 23, 3)
+      box(slats, oak, 1794, 1115, 7350 + side * (680 + 42 * i), 34, 2220, 23, 3)
     }
   print(sky, 7040, 1660, 474, 0, 970, 720)
   const bedroomArt = new T.Group(),
@@ -161,8 +161,8 @@ export function house(scene: T.Scene) {
   scene.add(bedroomArt, secondBedroomArt)
   print(bedroomArt, 6610, 1630, 7917, Math.PI, 668, 709)
   print(bedroomArt, 4930, 1560, 8555, Math.PI / 2, 609, 632)
-  print(secondBedroomArt, 4925, 1580, 7450, Math.PI / 2, 668, 709)
-  print(secondBedroomArt, 7600, 1560, 8555, -Math.PI / 2, 609, 632)
+  print(secondBedroomArt, 4930, 1560, 7460, Math.PI / 2, 668, 709)
+  print(secondBedroomArt, 4925, 1560, 8525, Math.PI / 2, 609, 632)
   print(sky, 4550, 1630, 3050, 0, 820, 690)
   for (const x of [2240, 2780]) {
     cyl(diningLights, ink, x, 2530, 5030, 6, 940)

@@ -14,7 +14,7 @@
 
 ## 怎麼看
 
-- 左上角可切換 [Version 1 原配置](http://localhost:5173/?version=1)、[Version 2 餐廳通道優先](http://localhost:5173/?version=2) 與 [Version 3 作品閱讀](http://localhost:5173/?version=3)，預設為原版。網址會跟著更新。三版共用建築、操作、燈位與商品資料；平面圖與鳥瞰保持原來的縮放，坐臥視角則跟著家具換位。Version 3 沿用 Version 1 的家具，只改成直式閱讀：寬字距標題、即時模型作主視覺，左側是這戶的規格，右側是說明與房間截圖。`designs.ts` 的 Version 2 由原配置複製並重新擺放，A、B 房用書桌和書椅取代電視及層板，A 房改用床尾單門衣櫃。用 `node views.mjs cards --v2` 重建新版縮圖、`node views.mjs plates` 重建 Version 3 的大圖、`node delivery.ts --v2` 檢查新版琴位。
+- 左上角可切換 [Version 1 原配置](http://localhost:5173/?version=1)、[Version 2 通道優先](http://localhost:5173/?version=2) 與 [Version 3 作品閱讀](http://localhost:5173/?version=3)，預設為原版。網址會跟著更新。三版共用建築、操作、燈位與商品資料；平面圖與鳥瞰保持原來的縮放，坐臥視角則跟著家具換位。Version 3 沿用 Version 1 的家具，只改成直式閱讀：寬字距標題、即時模型作主視覺，左側是這戶的規格，右側是說明與房間截圖。`designs.ts` 的 Version 2 由原配置複製並重新擺放：餐桌讓到東側，客廳沙發靠東牆，三間臥室各有床、衣櫃和書桌，A、B 房不再放電視。用 `node views.mjs cards --v2` 重建新版縮圖、`node views.mjs plates` 重建 Version 3 的大圖、`node delivery.ts --v2` 檢查新版琴位。
 - 預設為立體鳥瞰。拖曳旋轉，雙指或右鍵平移，滾輪或雙指縮放。指南針朝北，右側切換剖牆、空間標籤及品質。底列可左右捲動。點選家具看尺寸與商品。
 - 平面圖：尺規切換尺寸；路徑按鈕切換走道、家具操作帶與 LED。圖上數值單位 mm。捲輪放大後拖曳查看細節。
 - 沉浸看房：點場景鎖定滑鼠（Esc 釋放），也可拖曳環視；WASD、Shift、方向鍵。手機左下搖桿移動，其餘範圍拖曳看四周。切到座位後第一次行走會移到座位旁的站立點。右側設定可調站姿 135–185 cm，重設回該視點，入口鍵回玄關。

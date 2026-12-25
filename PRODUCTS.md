@@ -10,10 +10,10 @@
 - 家具外徑不含開門、抽屜伸出、座椅後移、插頭及走線空間。安裝前另外量測，需固定至牆面的家具請依原廠說明施工。
 - 窗簾以單片平鋪寬與長表示，掛起後的深度未公布。圓形落地燈以燈罩直徑換算寬、深；不是底座直徑。這些尺寸不宜直接作為施工放樣依據。
 
-## Version 2 單人房讀書區
+## Version 2 臥室書桌
 
-- A 房靠北牆、B 房靠南窗，均選 [IKEA MICKE 1050 × 500 × 750](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/micke-art-80354276)，比同深的 [MICKE 730](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/micke-art-00488883) 多 320 桌寬。[TORALD 650 × 400 × 750](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/torald-art-70493956) 可少占 100 深度，但攤開書本後可用面積較小。
-- 書椅以 [PINNTORP](https://www.ikea.com.tw/zh/products/dining-seating/non-upholstered-chairs/pinntorp-art-80590481) 420 × 490 × 900 無扶手椅為基準，與餐椅同款；若換可調式座椅，需重驗底輪、扶手及後拉淨空。A 房床尾改用 [PAX/ÅHEIM](https://www.ikea.com.tw/zh/products/wardrobes/system-wardrobes/pax-aheim-spr-99610040) 500 × 600 × 2012，需固定至牆面。
+- 主臥靠西北牆、A 房靠北牆門東側、B 房靠南窗，均選 [IKEA MICKE 1050 × 500 × 750](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/micke-art-80354276)，比同深的 [MICKE 730](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/micke-art-00488883) 多 320 桌寬。[TORALD 650 × 400 × 750](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/torald-art-70493956) 可少占 100 深度，但攤開書本後可用面積較小。
+- 書椅以 [PINNTORP](https://www.ikea.com.tw/zh/products/dining-seating/non-upholstered-chairs/pinntorp-art-80590481) 420 × 490 × 900 無扶手椅為基準，與餐椅同款；若換可調式座椅，需重驗底輪、扶手及後拉淨空。A 房西北角改用 [PAX/ÅHEIM](https://www.ikea.com.tw/zh/products/wardrobes/system-wardrobes/pax-aheim-spr-99610040) 500 × 600 × 2012，需固定至牆面。原 1280 mm 滑門櫃與床、書桌同時放進 A 房時，櫃前淨空低於 500 mm。
 
 ## 鋼琴與琴椅
 

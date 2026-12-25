@@ -12,40 +12,48 @@ function openEntry() {
     return f
   }
 
+  // Dining set sits east of a clear west spine, south of the fridge and sideboard.
+  const table = set.find((f) => f.kind === 'table')!
+  const dx = 3380 - table.x,
+    dz = 4650 - table.z
   for (const f of set)
     if (f.kind === 'table' || f.kind === 'chair') {
-      f.x -= 40
-      f.z += 320
+      f.x += dx
+      f.z += dz
     }
-  place('Yamaha 直立式鋼琴', 1875, 8550, 1)
-  place('鋼琴椅', 2845, 8985, 3)
-  place('三人座沙發', 3910, 6140, 3)
-  place('客廳電視', 1785, 6617, 1)
-  place('客廳電視櫃', 1785, 6555, 1)
-  place('單人沙發', 4050, 5460, 3)
-  place('室內植栽', 4380, 8350, 0)
+  place('三人座沙發', 3920, 6260, 3)
+  place('單人沙發', 4060, 8500, 3)
+  place('客廳電視', 1785, 6737, 1)
+  place('客廳電視櫃', 1785, 6550, 1)
+  place('Yamaha 直立式鋼琴', 1875, 8760, 1)
+  place('鋼琴椅', 2870, 9195, 3)
+  place('室內植栽', 5080, 4980, 0)
+  place('窗邊盆栽', 4320, 9320, 0)
 
-  place('雙人床架', 6100, 465, 0)
-  place('主臥床頭櫃', 7720, 520, 0)
-  place('窗邊盆栽', 100, 820, 0)
+  // Master: west foyer from the door, bed by the east window, desk at the quiet north-west.
+  place('雙人床架', 6680, 480, 0)
+  place('主臥床頭櫃', 5530, 2940, 1)
+  place('主臥滑門衣櫃', 6460, 3160, 2)
 
-  place('A 房單人床架', 4905, 6980, 1)
-  place('A 房床頭櫃', 4930, 6600, 1)
-  // A 500 mm PAX fits between the bed foot and the east curtain.
-  Object.assign(place('A 房滑門衣櫃', 6995, 7320, 2), {
+  // A: narrow wardrobe in the north-west, bed along the south wall, desk on the north wall past the door.
+  place('A 房單人床架', 4960, 6990, 1)
+  place('A 房床頭櫃', 7080, 7420, 2)
+  Object.assign(place('A 房滑門衣櫃', 4920, 5540, 0), {
     name: 'A 房單門衣櫃',
     w: 500,
     d: 600,
     h: 2012,
   })
 
-  place('B 房單人床架', 5555, 8065, 3)
-  place('B 房床頭櫃', 7220, 9060, 0)
-  place('B 房深型衣櫃', 4905, 8050, 0)
+  // B: bed across the north, deep wardrobe in the north-east, desk on the south window clear of the door swing.
+  place('B 房單人床架', 4940, 8055, 1)
+  place('B 房床頭櫃', 4960, 9020, 0)
+  place('B 房深型衣櫃', 7020, 8070, 0)
+
   const study = (room: string, x: number, z: number, r: 0 | 2, chairZ: number, pull: number): Item[] => [
     {
       kind: 'studyChair',
-      name: `${room} 房書椅`,
+      name: `${room}書椅`,
       x: x + 130,
       z: chairZ,
       w: 420,
@@ -55,12 +63,13 @@ function openEntry() {
       y: 0,
       use: -pull,
     },
-    { kind: 'desk', name: `${room} 房書桌`, x, z, w: 1050, d: 500, h: 750, r, y: 0, use: 250 },
+    { kind: 'desk', name: `${room}書桌`, x, z, w: 1050, d: 500, h: 750, r, y: 0, use: 250 },
   ]
   return [
     ...set.filter((f) => !(/^[AB] 房/.test(f.name) && ['console', 'tv'].includes(f.kind))),
-    ...study('A', 6425, 5535, 0, 5675, 650),
-    ...study('B', 6540, 9790, 2, 9640, 610),
+    ...study('A 房', 6440, 5560, 0, 5720, 610),
+    ...study('B 房', 5880, 9810, 2, 9660, 620),
+    ...study('主臥室', 5530, 470, 0, 630, 610),
   ]
 }
 
