@@ -26,19 +26,19 @@ function Shell() {
       {rooms
         .flatMap((r) => r.floor)
         .map((b, i) => (
-          <R key={i} b={b} fill="#fffcf6" />
+          <R key={i} b={b} fill="#f7f7f5" />
         ))}
       {[...walls, ...columns].map((b, i) => (
-        <R key={i} b={b} fill="#564e44" />
+        <R key={i} b={b} fill="#222" />
       ))}
       {windows.map((b, i) => (
-        <R key={i} b={b} fill="#c9dfe0" stroke="#587576" strokeWidth="18" />
+        <R key={i} b={b} fill="#e7e7e4" stroke="#8a8a8a" strokeWidth="18" />
       ))}
       {rails.map((b, i) => (
-        <R key={i} b={b} fill="#95826c" />
+        <R key={i} b={b} fill="#8a8a8a" />
       ))}
       {[...sliding, showerPanel].map((b, i) => (
-        <R key={i} b={b} stroke="#68837b" strokeWidth={22} fill="#a5bab6" />
+        <R key={i} b={b} stroke="#666" strokeWidth={22} fill="#d5d5d2" />
       ))}
     </g>
   )
@@ -48,11 +48,11 @@ export function Mini({ furniture }: { furniture: Item[] }) {
     <svg className="mini floating" viewBox="-700 -1100 11000 12600">
       <Shell />
       {furniture.map((f) => (
-        <R b={f} key={f.name} fill="#d9c4ac" />
+        <R b={f} key={f.name} fill="#d9d9d6" />
       ))}
       <g id="locator">
-        <path d="M0 0 -900 -1720H900Z" fill="#b97c43" opacity=".55" />
-        <circle r="380" fill="#976137" stroke="white" strokeWidth="140" />
+        <path d="M0 0 -900 -1720H900Z" fill="#222" opacity=".45" />
+        <circle r="380" fill="#111" stroke="white" strokeWidth="140" />
       </g>
     </svg>
   )
@@ -72,8 +72,8 @@ type Props = {
 function Dim({ x, z, len, rotate = false }: { x: number; z: number; len: number; rotate?: boolean }) {
   return (
     <g transform={`translate(${x} ${z}) rotate(${rotate ? 90 : 0})`}>
-      <path d={`M0 -96V96 M0 0H${len} m0 -96V96`} stroke="#8e7560" strokeWidth="12" />
-      <text x={len / 2} y={-55} fontSize="172" fill="#785c40">
+      <path d={`M0 -96V96 M0 0H${len} m0 -96V96`} stroke="#222" strokeWidth="12" />
+      <text x={len / 2} y={-55} fontSize="172" fill="#222">
         {len}
       </text>
     </g>
@@ -129,7 +129,7 @@ export function Plan({ furniture, scale, setScale, reset, dims, paths, select, i
     >
       <Shell />
       {doors.map(({ o, c, e, name }, i) => (
-        <g key={name} stroke="#877055" fill="none">
+        <g key={name} stroke="#222" fill="none">
           <polyline points={[o, c, ...swing[i]].join(' ')} strokeDasharray="50 30" strokeWidth="14" />
           <polyline points={[o, e].join(' ')} strokeWidth="38" />
         </g>
@@ -143,9 +143,9 @@ export function Plan({ furniture, scale, setScale, reset, dims, paths, select, i
             className="piece"
             onClick={() => !moved.current && select(f)}
             transform={`translate(${x} ${z}) rotate(${-90 * f.r})`}
-            stroke="#907a62"
+            stroke="#222"
             strokeWidth="15"
-            fill="#ecddc8"
+            fill="#ececea"
           >
             <title>
               {f.name} · {size(f).join(' × ')} mm
@@ -156,15 +156,15 @@ export function Plan({ furniture, scale, setScale, reset, dims, paths, select, i
               width={w}
               height={d}
               rx={Math.min(80, d * 0.1)}
-              fill={f.kind === 'piano' || f.kind === 'tv' ? '#625952' : undefined}
+              fill={f.kind === 'piano' || f.kind === 'tv' ? '#333' : undefined}
             />
             {['bed', 'double', 'sofa', 'armchair', 'chair', 'studyChair'].includes(f.kind) && (
-              <rect x={-w * 0.41} y={-d * 0.44} width={w * 0.82} height={d * 0.22} rx={66} fill="#fffbf3" />
+              <rect x={-w * 0.41} y={-d * 0.44} width={w * 0.82} height={d * 0.22} rx={66} fill="#fff" />
             )}
             {f.kind === 'desk' && (
               <g transform={`rotate(${f.r === 2 ? 180 : 0})`}>
-                <circle cx="-413" cy={f.r ? 143 : -143} r="64" fill="#907a62" />
-                <text fontSize="118" stroke="none" fill="#735939" y={dims && !paths ? -54 : 45}>
+                <circle cx="-413" cy={f.r ? 143 : -143} r="64" fill="#222" />
+                <text fontSize="118" stroke="none" fill="#222" y={dims && !paths ? -54 : 45}>
                   書桌
                 </text>
               </g>
@@ -177,7 +177,7 @@ export function Plan({ furniture, scale, setScale, reset, dims, paths, select, i
                 transform={`rotate(${f.r === 2 ? 180 : 0})`}
                 fontSize={Math.min(w / 5, 145)}
                 stroke="none"
-                fill={f.kind === 'piano' ? 'white' : '#735939'}
+                fill={f.kind === 'piano' ? 'white' : '#222'}
                 y={f.kind === 'desk' ? 135 : 55}
               >
                 {w}×{d}
@@ -193,10 +193,10 @@ export function Plan({ furniture, scale, setScale, reset, dims, paths, select, i
             className="roomname"
             transform={`translate(${x + (i === 3 ? -465 : i === 6 ? 340 : 0)} ${z + (i === 1 ? -320 : i === 2 ? 650 : i === 4 ? 400 : i === 6 ? -990 : 0)})`}
           >
-            <text fontSize="219" fill="#43372a">
+            <text fontSize="219" fill="#111">
               {name}
             </text>
-            <text y="204" fontSize="165" fill="#746454">
+            <text y="204" fontSize="165" fill="#555">
               {area(i).toFixed(1)} m²
             </text>
           </g>
@@ -225,7 +225,7 @@ export function Plan({ furniture, scale, setScale, reset, dims, paths, select, i
               key={f.name}
               b={zone}
               fill={gap === Infinity ? '#849a7460' : '#d8784399'}
-              stroke="#a67e5c"
+              stroke="#888"
               strokeWidth="12"
               strokeDasharray="50 20"
             />

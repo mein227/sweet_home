@@ -41,10 +41,9 @@ import { lightingSummary, secondLightingSummary } from './lighting'
 import { catalog } from './catalog'
 import { Plan, Mini } from './plan'
 import { EditionIntro, EditionStory } from './edition'
-import '@fontsource-variable/dm-sans'
 import '@fontsource/noto-sans-tc/400.css'
 import '@fontsource/noto-sans-tc/500.css'
-import '@fontsource/noto-serif-tc/600.css'
+import '@fontsource/noto-sans-tc/600.css'
 import './style.css'
 
 const modes = [
@@ -263,7 +262,7 @@ function App() {
           ))}
         </nav>
         <div className="actions">
-          <button className="data" title="設計資料" onClick={() => settings('data')}>
+          <button className="data" title="設計資料" aria-label="設計資料" onClick={() => settings('data')}>
             <BookOpen />
             <span>設計資料</span>
           </button>
@@ -401,8 +400,8 @@ function App() {
               <div id="north">
                 <strong>N</strong>
                 <svg viewBox="0 0 22 26">
-                  <path fill="#9d714b" d="M11 0 21 24 11 19Z" />
-                  <path fill="#574b3f" d="M11 0 1 24 11 19Z" />
+                  <path fill="#222" d="M11 0 21 24 11 19Z" />
+                  <path fill="#8a8a8a" d="M11 0 1 24 11 19Z" />
                 </svg>
               </div>
             </button>
