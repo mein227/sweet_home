@@ -35,14 +35,13 @@ function openEntry() {
   place('主臥床頭櫃', 5530, 2940, 1)
   place('主臥滑門衣櫃', 6460, 3160, 2)
 
-  // A: narrow wardrobe in the north-west, bed along the south wall, desk on the north wall past the door.
-  place('A 房單人床架', 4960, 6990, 1)
-  place('A 房床頭櫃', 7080, 7420, 2)
-  Object.assign(place('A 房滑門衣櫃', 4920, 5540, 0), {
-    name: 'A 房單門衣櫃',
-    w: 500,
-    d: 600,
-    h: 2012,
+  // A: full-run sliding wardrobe on the west wall, bed north-south by the east window, desk along the south wall between them.
+  place('A 房單人床架', 6560, 5865, 2)
+  Object.assign(place('A 房滑門衣櫃', 4900, 5530, 1), {
+    name: 'A 房西牆滑門衣櫃',
+    w: 550,
+    d: 1750,
+    h: 2360,
   })
 
   // B: bed across the north, deep wardrobe in the north-east, desk on the south window clear of the door swing.
@@ -66,8 +65,10 @@ function openEntry() {
     { kind: 'desk', name: `${room}書桌`, x, z, w: 1050, d: 500, h: 750, r, y: 0, use: 250 },
   ]
   return [
-    ...set.filter((f) => !(/^[AB] 房/.test(f.name) && ['console', 'tv'].includes(f.kind))),
-    ...study('A 房', 6440, 5560, 0, 5720, 610),
+    ...set.filter(
+      (f) => !(/^[AB] 房/.test(f.name) && ['console', 'tv'].includes(f.kind)) && f.name !== 'A 房床頭櫃',
+    ),
+    ...study('A 房', 5485, 7430, 2, 7290, 610),
     ...study('B 房', 5880, 9810, 2, 9660, 620),
     ...study('主臥室', 5530, 470, 0, 630, 610),
   ]

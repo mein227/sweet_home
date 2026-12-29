@@ -69,7 +69,7 @@ try {
   await click('Version 2')
   assert.notEqual(await sofa.getAttribute('transform'), originalSofa)
   assert.ok(await p.locator('.drawing').getByText('1076', { exact: true }).count())
-  assert.ok(await p.locator('.drawing').getByText('435', { exact: true }).count())
+  assert.ok(await p.locator('.drawing').getByText('895', { exact: true }).count())
   const bedroomTVs = p.locator('.piece title').filter({ hasText: /^[AB] 房.*電視/ })
   const desks = p.locator('.piece').filter({ hasText: /房書桌/ })
   assert.equal(await bedroomTVs.count(), 0)

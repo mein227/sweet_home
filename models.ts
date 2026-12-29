@@ -348,7 +348,6 @@ export function model(f: Item) {
       const tall = f.kind === 'wardrobe',
         metal = f.kind === 'fridge',
         low = f.kind === 'nightstand'
-      const mirror = f.name === 'A 房單門衣櫃'
       const n = low ? 1 : Math.max(1, Math.round(w / (tall ? 670 : 520)))
       B(walnut, 0, 42, 0, w * 0.92, 84, d * 0.93)
       B(metal ? '#aba69f' : oak, 0, h / 2, 0, w, h - 9, d - 24, 5)
@@ -357,7 +356,7 @@ export function model(f: Item) {
         for (let j = 0; j < (low || metal ? 2 : 1); j++) {
           const v = (h - 75) / (low || metal ? 2 : 1)
           B(
-            mirror ? 'gloss:#d1d8d6' : metal ? '#c9c6be' : tall ? birch : low ? oak : '#ece5d6',
+            metal ? '#c9c6be' : tall ? birch : low ? oak : '#ece5d6',
             u,
             55 + v * (j + 0.5),
             b - 7,
