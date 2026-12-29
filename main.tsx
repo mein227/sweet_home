@@ -65,7 +65,7 @@ function report(version: Version) {
   return reports.get(version)!
 }
 function reference(f: Item) {
-  if (f.name === 'A 房單門衣櫃') return catalog.wardrobe[0].name
+  if (f.name === 'A 房西牆滑門衣櫃') return '訂製薄軌滑門衣櫃，暫定尺寸'
   if (f.kind === 'desk') return catalog.desk[0].name
   if (f.kind === 'studyChair') return `${catalog.chair[1].name}（作為書椅）`
   if (f.kind === 'piano') return '屋主指定 Yamaha，型號待確認'
@@ -595,11 +595,14 @@ function App() {
                         </p>
                         <p>
                           三間臥室各有一床、一座衣櫃和一張 1050 × 500 mm 書桌。主臥由西側門廳進入，書桌在西北角。A
-                          房單門衣櫃在西北，床沿南牆。B 房書桌靠南窗。
+                          房西牆設 1750 × 550 mm 滑門衣櫃，床改南北向靠東窗，書桌置南牆中段（桌東側櫃兼床頭檯面）。B
+                          房書桌靠南窗。
                         </p>
                         <p className="warn">
-                          主臥衣櫃前約 620 mm、A 房衣櫃前約 850 mm，都低於 900 mm
-                          的開門目標，建議滑門或單人取衣。B 房書椅拉出後距床約 45 mm，請由側邊入座。
+                          主臥衣櫃前約 620 mm（低於 900 mm 目標），建議滑門或單人取衣。A
+                          房西牆滑門衣櫃開門時門扇停於北段前約 30 mm（建議加門擋並關門取用北段）；門南側 835 mm
+                          櫃段可直接拉開，關門後全寬 1750 mm 享 1110 mm 櫃前淨空，惟床靠東窗（距牆 125
+                          mm）須從床尾或床側操作窗簾。B 房書椅拉出後距床約 45 mm，請由側邊入座。
                         </p>
                         <p>
                           沙發靠客廳東牆、電視靠西牆，觀看距離約 2 m。琴仍靠西南牆，搬運前複測門框及外廊。
@@ -627,13 +630,13 @@ function App() {
                       客廳至琴區<small>1115 / 791</small>
                     </div>
                     <div className="row">
-                      A 房衣櫃寬度<small>1280 / 500</small>
+                      A 房衣櫃寬度<small>1280 / 1750</small>
                     </div>
                     <div className="row">
-                      A 房衣櫃前淨空<small>630 / 850</small>
+                      A 房衣櫃前淨空（關門）<small>630 / 1110</small>
                     </div>
                     <div className="row">
-                      A 房步行至窗邊<small>不通 / 435</small>
+                      A 房床側至衣櫃<small>641 / 895</small>
                     </div>
                   </>
                 )}

@@ -12,8 +12,8 @@
 
 ## Version 2 臥室書桌
 
-- 主臥靠西北牆、A 房靠北牆門東側、B 房靠南窗，均選 [IKEA MICKE 1050 × 500 × 750](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/micke-art-80354276)，比同深的 [MICKE 730](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/micke-art-00488883) 多 320 桌寬。[TORALD 650 × 400 × 750](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/torald-art-70493956) 可少占 100 深度，但攤開書本後可用面積較小。
-- 書椅以 [PINNTORP](https://www.ikea.com.tw/zh/products/dining-seating/non-upholstered-chairs/pinntorp-art-80590481) 420 × 490 × 900 無扶手椅為基準，與餐椅同款；若換可調式座椅，需重驗底輪、扶手及後拉淨空。A 房西北角改用 [PAX/ÅHEIM](https://www.ikea.com.tw/zh/products/wardrobes/system-wardrobes/pax-aheim-spr-99610040) 500 × 600 × 2012，需固定至牆面。原 1280 mm 滑門櫃與床、書桌同時放進 A 房時，櫃前淨空低於 500 mm。
+- 主臥靠西北牆、A 房靠南牆中段、B 房靠南窗，均選 [IKEA MICKE 1050 × 500 × 750](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/micke-art-80354276)，比同深的 [MICKE 730](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/micke-art-00488883) 多 320 桌寬。[TORALD 650 × 400 × 750](https://www.ikea.com.tw/zh/products/home-workspace/home-desks/torald-art-70493956) 可少占 100 深度，但攤開書本後可用面積較小。
+- 書椅以 [PINNTORP](https://www.ikea.com.tw/zh/products/dining-seating/non-upholstered-chairs/pinntorp-art-80590481) 420 × 490 × 900 無扶手椅為基準，與餐椅同款；若換可調式座椅，需重驗底輪、扶手及後拉淨空。A 房西牆改採訂製薄軌滑門衣櫃 1750 × 550 × 2360，深度與 [KLEPPSTAD](https://www.ikea.com.tw/zh/products/wardrobes/solitaire-wardrobes/kleppstad-art-10437237) / [RAKKESTAD](https://www.ikea.com.tw/zh/products/wardrobes/solitaire-wardrobes/rakkestad-art-30453764) 同為 550 mm；內牆至開門後門扇西面為 580 mm，故櫃深上限約 550–565 mm（並於門後加門擋避開門把）。
 
 ## 鋼琴與琴椅
 

@@ -161,7 +161,7 @@ export function house(scene: T.Scene) {
   scene.add(bedroomArt, secondBedroomArt)
   print(bedroomArt, 6610, 1630, 7917, Math.PI, 668, 709)
   print(bedroomArt, 4930, 1560, 8555, Math.PI / 2, 609, 632)
-  print(secondBedroomArt, 4930, 1560, 7460, Math.PI / 2, 668, 709)
+  print(secondBedroomArt, 7030, 1630, 7917, Math.PI, 668, 709)
   print(secondBedroomArt, 4925, 1560, 8525, Math.PI / 2, 609, 632)
   print(sky, 4550, 1630, 3050, 0, 820, 690)
   for (const x of [2240, 2780]) {

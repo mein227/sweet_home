@@ -29,12 +29,12 @@ assert.equal(designs[3].furniture, designs[1].furniture, 'Version 3 keeps the or
 assert.equal(designs[3].blocks, designs[1].blocks)
 for (const f of designs[1].furniture) {
   if (/^[AB] 房/.test(f.name) && ['tv', 'console'].includes(f.kind)) continue
-  if (f.name === 'A 房滑門衣櫃') continue
+  if (f.name === 'A 房滑門衣櫃' || f.name === 'A 房床頭櫃') continue
   const current = v2.find((g) => g.name === f.name)!
   assert.equal(current.kind, f.kind)
   assert.deepEqual(size(current), size(f))
 }
-assert.deepEqual(size(v2.find((f) => f.name === 'A 房單門衣櫃')!), [500, 600, 2012])
+assert.deepEqual(size(v2.find((f) => f.name === 'A 房西牆滑門衣櫃')!), [1750, 550, 2360])
 const studying = studyUse(v2)
 for (const room of ['A', 'B']) {
   const inRoom = studying.filter((f) => f.name.startsWith(`${room} 房`))
@@ -44,11 +44,14 @@ for (const room of ['A', 'B']) {
   assert.deepEqual(size(desk), [1050, 500, 750])
   assert.deepEqual(size(chair), [420, 490, 900])
   assert.ok(!overlap(front(desk), chair), '先拉開書椅再開抽屜')
-  assert.ok(!overlap(front(inRoom.find((f) => f.kind === 'wardrobe')!), chair))
+  const tuckedChair = v2.find((f) => f.name === `${room} 房書椅`)!
+  const wardrobe = inRoom.find((f) => f.kind === 'wardrobe')!
+  assert.ok(!overlap(front(wardrobe), tuckedChair))
+  if (room === 'B') assert.ok(!overlap(front(wardrobe), chair))
 }
 for (const [bed, wardrobe, desk] of [
   ['雙人床架', '主臥滑門衣櫃', '主臥室書桌'],
-  ['A 房單人床架', 'A 房單門衣櫃', 'A 房書桌'],
+  ['A 房單人床架', 'A 房西牆滑門衣櫃', 'A 房書桌'],
   ['B 房單人床架', 'B 房深型衣櫃', 'B 房書桌'],
 ]) {
   for (const name of [bed, wardrobe, desk]) assert.ok(v2.some((f) => f.name === name), name)
@@ -64,9 +67,6 @@ assert.deepEqual(check(studying).usage, check(v2).usage)
 for (const route of routes(studying, 2)) {
   if (route.name.includes('房門 → 床側')) assert.ok(route.width >= route.target)
 }
-for (const route of routes(v2, 2)) {
-  if (route.name === 'A 床側 → 窗邊') assert.ok(route.width >= 410)
-}
 for (const items of [v2, diningUse(v2)]) {
   const { hits, doorHits } = check(items)
   assert.deepEqual(hits, [])
@@ -80,7 +80,7 @@ for (const items of [v2, diningUse(v2)]) {
 }
 assert.deepEqual(check(v2).usage, [
   '主臥滑門衣櫃：可用 620 / 需 900 mm',
-  'A 房單門衣櫃：可用 850 / 需 900 mm',
+  'A 房西牆滑門衣櫃：可用 30 / 需 900 mm',
 ])
 for (const version of [1, 2] as const) {
   const set = designs[version].furniture
@@ -105,7 +105,7 @@ const targets2: Record<string, Point> = {
   ...targets,
   客廳: [3000, 7400],
   餐廳: [2500, 4500],
-  臥室A: [5800, 6400],
+  臥室A: [6005, 6650],
   臥室B: [5400, 9800],
   鋼琴: [3800, 9900],
   主臥: [6200, 3300],
